@@ -1,0 +1,6 @@
+{
+  "name": "VoiceOrder AI",
+  "description": "AI-powered voice and text ordering system for WhatsApp, featuring voice-to-text conversion, order understanding, and real-time dashboard.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "A customer order received via voice or text.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "description": "Name of the customer."
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Phone number of the customer."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "quantity": { "type": "number" },
+              "price": { "type": "number" }
+            }
+          }
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "completed", "cancelled"]
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["voice", "text"]
+        },
+        "rawContent": {
+          "type": "string",
+          "description": "The original voice transcription or text message."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "AI-generated summary of the order."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["customerPhone", "items", "totalAmount", "status", "orderType", "createdAt"]
+    },
+    "MenuItem": {
+      "title": "Menu Item",
+      "description": "An item available in the store menu.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" }
+      },
+      "required": ["name", "price"]
+    }
+  },
+  "firestore": {
+    "orders": {
+      "schema": "Order",
+      "description": "Collection of all customer orders."
+    },
+    "menu": {
+      "schema": "MenuItem",
+      "description": "Collection of available menu items."
+    }
+  }
+}
